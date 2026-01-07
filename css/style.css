@@ -1,0 +1,522 @@
+/* Reset and base styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+@font-face {
+    font-family: 'Diablo';
+    src: local('Times New Roman');
+}
+
+body {
+    background-color: #000;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    font-family: 'Diablo', 'Times New Roman', serif;
+    overflow: hidden;
+}
+
+#game-container {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+#game-canvas {
+    border: 4px solid #1a1008;
+    box-shadow: 
+        0 0 30px rgba(0, 0, 0, 0.9),
+        inset 0 0 100px rgba(0, 0, 0, 0.5);
+    background-color: #0a0a0a;
+}
+
+/* ========== TOP HUD ========== */
+#top-hud {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    padding: 8px 15px;
+    background: linear-gradient(180deg, rgba(20, 15, 10, 0.95) 0%, rgba(10, 8, 5, 0.8) 100%);
+    border-bottom: 2px solid #3d2a1a;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 10;
+}
+
+#char-info {
+    display: flex;
+    flex-direction: column;
+}
+
+#char-name {
+    color: #c9a86c;
+    font-size: 16px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    text-shadow: 2px 2px 4px #000;
+}
+
+#level-display {
+    color: #8a7a5a;
+    font-size: 12px;
+}
+
+#wave-info {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+#wave-display {
+    color: #cc3333;
+    font-size: 16px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    text-shadow: 2px 2px 4px #000;
+}
+
+#enemies-display {
+    color: #8a7a5a;
+    font-size: 12px;
+}
+
+#xp-bar {
+    width: 300px;
+    height: 6px;
+    background: #1a1510;
+    border: 1px solid #3d2a1a;
+    border-radius: 3px;
+    overflow: hidden;
+}
+
+#xp-fill {
+    width: 0%;
+    height: 100%;
+    background: linear-gradient(90deg, #4a3a20 0%, #c9a86c 50%, #4a3a20 100%);
+    transition: width 0.3s ease;
+}
+
+/* ========== BOTTOM HUD ========== */
+#bottom-hud {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 120px;
+    background: linear-gradient(180deg, rgba(15, 12, 8, 0.9) 0%, rgba(25, 20, 15, 0.98) 100%);
+    border-top: 3px solid #2a1f14;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 10px;
+    z-index: 10;
+}
+
+/* ========== HEALTH & MANA ORBS ========== */
+.orb {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    position: relative;
+    overflow: hidden;
+    border: 4px solid #2a1f14;
+    box-shadow: 
+        inset 0 0 20px rgba(0, 0, 0, 0.8),
+        0 0 15px rgba(0, 0, 0, 0.5);
+}
+
+#health-orb {
+    background: radial-gradient(circle at 30% 30%, #1a0a0a 0%, #0a0505 100%);
+}
+
+#mana-orb {
+    background: radial-gradient(circle at 30% 30%, #0a0a1a 0%, #05050a 100%);
+}
+
+.orb-fill {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    transition: height 0.3s ease;
+}
+
+#health-fill {
+    height: 100%;
+    background: radial-gradient(ellipse at 50% 30%, #ff3333 0%, #cc0000 40%, #8b0000 100%);
+    box-shadow: inset 0 0 30px rgba(255, 0, 0, 0.5);
+}
+
+#mana-fill {
+    height: 100%;
+    background: radial-gradient(ellipse at 50% 30%, #3366ff 0%, #0033cc 40%, #000066 100%);
+    box-shadow: inset 0 0 30px rgba(0, 100, 255, 0.5);
+}
+
+.orb-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: radial-gradient(circle at 30% 25%, rgba(255, 255, 255, 0.15) 0%, transparent 50%);
+    pointer-events: none;
+}
+
+.orb-label {
+    position: absolute;
+    top: 8px;
+    left: 50%;
+    transform: translateX(-50%);
+    color: #c9a86c;
+    font-size: 10px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    text-shadow: 0 0 5px #000, 1px 1px 2px #000;
+    z-index: 5;
+}
+
+.orb span#health-text,
+.orb span#mana-text {
+    position: absolute;
+    bottom: 8px;
+    left: 50%;
+    transform: translateX(-50%);
+    color: #fff;
+    font-size: 14px;
+    font-weight: bold;
+    text-shadow: 0 0 5px #000, 1px 1px 2px #000;
+    z-index: 5;
+}
+
+/* ========== CENTER PANEL ========== */
+#center-panel {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+}
+
+/* ========== SKILLS BAR ========== */
+#skills-bar {
+    display: flex;
+    gap: 4px;
+    background: linear-gradient(180deg, #1a1510 0%, #0f0c08 100%);
+    padding: 6px;
+    border: 2px solid #3d2a1a;
+    border-radius: 4px;
+}
+
+.skill {
+    width: 50px;
+    height: 50px;
+    background: linear-gradient(180deg, #2a2520 0%, #1a1510 100%);
+    border: 2px solid #4a3a28;
+    border-radius: 4px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+    transition: all 0.15s ease;
+}
+
+.skill:hover {
+    border-color: #c9a86c;
+    box-shadow: 0 0 10px rgba(201, 168, 108, 0.3);
+}
+
+.skill.on-cooldown {
+    opacity: 0.5;
+}
+
+.skill.on-cooldown:hover {
+    border-color: #4a3a28;
+    box-shadow: none;
+}
+
+.skill-key {
+    position: absolute;
+    top: 2px;
+    left: 4px;
+    color: #c9a86c;
+    font-size: 10px;
+    font-weight: bold;
+    text-shadow: 1px 1px 2px #000;
+}
+
+.skill-icon {
+    width: 32px;
+    height: 32px;
+    border-radius: 4px;
+}
+
+/* Skill icon colors */
+.attack-icon {
+    background: linear-gradient(135deg, #8b4513 0%, #654321 100%);
+    box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.5);
+}
+
+.bash-icon {
+    background: linear-gradient(135deg, #cc6600 0%, #994d00 100%);
+    box-shadow: inset 0 0 10px rgba(255, 100, 0, 0.3);
+}
+
+.leap-icon {
+    background: linear-gradient(135deg, #669933 0%, #336600 100%);
+    box-shadow: inset 0 0 10px rgba(100, 200, 0, 0.3);
+}
+
+.whirl-icon {
+    background: linear-gradient(135deg, #cc3333 0%, #990000 100%);
+    box-shadow: inset 0 0 10px rgba(255, 0, 0, 0.3);
+}
+
+.skill-cooldown {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 0%;
+    background: rgba(0, 0, 0, 0.8);
+    transition: height 0.1s linear;
+}
+
+/* ========== BELT (POTIONS) ========== */
+#belt {
+    display: flex;
+    gap: 4px;
+    background: linear-gradient(180deg, #1a1510 0%, #0f0c08 100%);
+    padding: 4px 8px;
+    border: 2px solid #3d2a1a;
+    border-radius: 4px;
+}
+
+.belt-slot {
+    width: 40px;
+    height: 40px;
+    background: linear-gradient(180deg, #1a1a1a 0%, #0a0a0a 100%);
+    border: 2px solid #3a3a3a;
+    border-radius: 4px;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.belt-key {
+    position: absolute;
+    top: 1px;
+    left: 3px;
+    color: #888;
+    font-size: 9px;
+    font-weight: bold;
+}
+
+.potion {
+    width: 24px;
+    height: 30px;
+    border-radius: 4px 4px 8px 8px;
+}
+
+.health-potion {
+    background: linear-gradient(180deg, #ff4444 0%, #cc0000 50%, #880000 100%);
+    box-shadow: 
+        inset 2px 2px 4px rgba(255, 255, 255, 0.3),
+        inset -2px -2px 4px rgba(0, 0, 0, 0.3);
+}
+
+#potion-count {
+    position: absolute;
+    bottom: 1px;
+    right: 3px;
+    color: #fff;
+    font-size: 10px;
+    font-weight: bold;
+    text-shadow: 1px 1px 2px #000;
+}
+
+/* ========== EQUIPMENT DISPLAY ========== */
+#equipment-display {
+    position: absolute;
+    top: 50px;
+    right: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    z-index: 10;
+}
+
+.equip-slot {
+    background: linear-gradient(180deg, rgba(20, 15, 10, 0.9) 0%, rgba(10, 8, 5, 0.95) 100%);
+    border: 2px solid #3d2a1a;
+    border-radius: 4px;
+    padding: 6px 10px;
+    min-width: 120px;
+}
+
+.slot-label {
+    display: block;
+    color: #8a7a5a;
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.equip-slot span:nth-child(2) {
+    display: block;
+    color: #ffffff;
+    font-size: 12px;
+    font-weight: bold;
+    text-shadow: 1px 1px 2px #000;
+}
+
+.equip-slot span:nth-child(3) {
+    display: block;
+    color: #4a9;
+    font-size: 11px;
+}
+
+/* ========== DAMAGE NUMBERS ========== */
+#damage-numbers {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 20;
+}
+
+.damage-number {
+    position: absolute;
+    font-size: 18px;
+    font-weight: bold;
+    text-shadow: 2px 2px 2px #000;
+    animation: damage-float 1s ease-out forwards;
+    pointer-events: none;
+}
+
+.damage-number.player-damage {
+    color: #ff4444;
+}
+
+.damage-number.enemy-damage {
+    color: #ffcc00;
+}
+
+.damage-number.crit {
+    font-size: 24px;
+    color: #ff8800;
+}
+
+@keyframes damage-float {
+    0% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+    50% {
+        opacity: 1;
+        transform: translateY(-30px) scale(1.1);
+    }
+    100% {
+        opacity: 0;
+        transform: translateY(-50px) scale(0.8);
+    }
+}
+
+@keyframes fadeOut {
+    0% {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(1);
+    }
+    70% {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(1);
+    }
+    100% {
+        opacity: 0;
+        transform: translate(-50%, -70%) scale(0.9);
+    }
+}
+
+@keyframes bossWarn {
+    0% {
+        opacity: 0;
+        transform: translate(-50%, -50%) scale(0.5);
+    }
+    20% {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(1.2);
+    }
+    30% {
+        transform: translate(-50%, -50%) scale(1);
+    }
+    80% {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(1);
+    }
+    100% {
+        opacity: 0;
+        transform: translate(-50%, -50%) scale(1.1);
+    }
+}
+
+/* ========== GAME OVER SCREEN ========== */
+.overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.85);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    z-index: 100;
+    display: none;
+}
+
+.overlay h1 {
+    font-size: 48px;
+    margin-bottom: 20px;
+    text-shadow: 2px 2px 4px #000;
+    letter-spacing: 4px;
+}
+
+.overlay.game-over h1 {
+    color: #cc3333;
+}
+
+.overlay.victory h1 {
+    color: #c9a86c;
+}
+
+.overlay button {
+    padding: 12px 32px;
+    font-size: 18px;
+    background: linear-gradient(180deg, #3d2a1a 0%, #1a1008 100%);
+    color: #c9a86c;
+    border: 2px solid #5a4a38;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-family: inherit;
+    letter-spacing: 2px;
+}
+
+.overlay button:hover {
+    background: linear-gradient(180deg, #4d3a2a 0%, #2a2018 100%);
+    box-shadow: 0 0 15px rgba(201, 168, 108, 0.4);
+    border-color: #c9a86c;
+}
